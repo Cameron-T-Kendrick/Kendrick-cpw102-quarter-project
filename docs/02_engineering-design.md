@@ -13,38 +13,40 @@ visually on how their doing finacnially ]
 
 [This document must include one or more of the following:
 
-User in broswer will be using a UI
+User in broswer will be using a multiple UI's in the application 
 
 
 
 ## Technical Details
 
+The user will be able to input there CVS statments and a section for bills they have for the month.
+
 
 ### Inputs
 
-[What information will you take from the user? How will you take it (terminal, UI, file, ext)? What data types will you need to store user-entered information? ]
+We will take CVS information via a UI and the application will then spit out the information from the CVS statment and section it off. The data types will be pandas DataFrom since it holds the important info like dateTime, Description of merchants via a str, Amount of money in a float, and str for categories. 
 
 #### Handling bad inputs
 
-[How will your app handle bad user inputs?] 
+[It'll come up with corrective error codes to tell the user what happened and what to do next. Like if the CVS is .jpeg instead of .PDF type issuies or if they input letters into their bill tracking calculator] 
 
 ### Logic
 
-[At a high level, describe the logic you will need to apply. What Python tools will you use to capture that logic? For loops, while loops, exceptions?] 
+[ We will need mainly while loops for the calculations and a for loop for category dictionary, then a inner for category keywords. Oh and have exceptaions for error codes parts. We'll also add in a way to drop duplicates since that will clog the system] 
 
 ### Functions
 
-[How will you break your flow of logic up into functions? Write some psuedo code for your `main()` function to show how your app will coordinate its duties.]
+logic.py
+[load_statements(file), 
+categorize(description), 
+add_catagories(df), 
+merge_statements(present, new), 
+category_totals(df), 
+merchant_breakdown(df, category)]
 
-``` python
-def main():
-    """
-    function calls go below here
-    """
-    pass
 
-main()
-```
+
+
 
 ### Libraries
 
