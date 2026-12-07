@@ -13,8 +13,7 @@ Cameron Kendrick (GH: Cameron-T-Kendrick)
 
 Bubble requires Python 3.10 or newer
 python --version
-python -m venv venv
-venv\Scripts\Activate.ps1
+
 
 ## Dependencies
 
@@ -33,11 +32,11 @@ it should contain stuff like streamlit and a pytest
 
 Give the command to run the unit tests.
 
-Ill start with streamlit run app.py
+
 
 (Streamlit opens Bubble in your browser, usually at http://localhost:8501)
 
-and then after youll run the tests to see if it functions.
+
 
 Here is my discription of what i want in the app:
 (I Only used AI to make it look more pretty and not gain the project idea or functions/ libraries I needed)

@@ -36,7 +36,7 @@ We will take CVS information via a UI and the application will then spit out the
 
 ### Functions
 
-logic.py
+logic.py --  this is the main section of most of the work
 [load_statements(file), 
 categorize(description), 
 add_catagories(df), 
@@ -44,7 +44,16 @@ merge_statements(present, new),
 category_totals(df), 
 merchant_breakdown(df, category)]
 
+ui.py (using streamlit as of now due to getting a working product, but plan to switch to Flet Ui for better animations)
+[
 
+
+]
+
+security.py -- This will be set instone, but worked on last 
+[make_key(),
+save_encrypted(df, path, key), 
+load_encrypted(path, key)]
 
 
 

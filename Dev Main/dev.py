@@ -7,3 +7,6 @@ import os
 st.set_page_config(page_title="Finace app", page_icon="$", layout="wide")
 
 st.write("hello")
+
+def main():
+    
