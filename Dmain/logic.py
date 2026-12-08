@@ -6,7 +6,7 @@ import json                     # reads and writes JSON files
 import os                       # lets python talk to PCs file system
 import streamlit as st          # UI for page
 
-LINE = re.compile( # patterns for the tables in a pdf
+LINE = re.compile(              # patterns for the tables in a pdf
     r"^(\d{2}/\d{2}/\d{4})\s+"  # ^ is to start, then its date, then \s is space
     r"^(.+?)\s+"                # details
     r"^([\d,]+\.\d{2})\s+"      # amount
@@ -15,12 +15,14 @@ LINE = re.compile( # patterns for the tables in a pdf
     r"^(\w+)$"                  # status, then $ is to end the line
 )
 
-#PDF method  
+#PDF formating function  
 def parse_transactions(text):
     rows = []
     for line in text.splitlines():
-        match = LINE.match(line.strip())
-        if match:
+        match = LINE.match(line.strip()) # match holds the result and if it doesn't match, then its empty
+        if match: 
+            rows.append(match.groups())
+    return rows
 
 
 # Main filter for if its a PDF or CSV
@@ -58,4 +60,3 @@ def load_pdf(file):
     return pd.DataFrame(rows, columns=["date", "description", "amount"])
 
 
-main()
