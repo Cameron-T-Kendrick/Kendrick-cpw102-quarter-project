@@ -78,7 +78,7 @@ def pdf_transactions(text):
         
         rows.append((match.groups("posting_date"), 
             match.group("transaction_date"), 
-            match.group("type"), NF_transactions, 
+            match.group("type"), 
             description, 
             category,
             amount, 
