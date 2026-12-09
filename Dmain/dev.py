@@ -1,12 +1,24 @@
 import streamlit as st
 import logic
-
+import os  
+import json
 st.set_page_config(page_title="Bubble", page_icon="🫧", layout="wide")
 
-if "categories" not in st.session_state:    # able to open app multiple times per browser or session
+if "categories" not in st.session_state:           # able to open app multiple times per browser or session
     st.session_state.categories = {
-    "Uncategorized": []
+    "Uncategorized": []                            # empty list file
     }
+
+
+if os.path.exists("categories.json"):              # does this file exist
+    with open("categories.json", "r") as f:
+        st.session_state.categories = json.load(f)
+
+def save_categories():                              # save to file
+    with open("categories.json", "w") as f:
+        json.dump(st.session_state.categories, f)
+
+
 
 def main():
     st.title("Bubble")
