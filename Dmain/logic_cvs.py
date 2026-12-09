@@ -119,7 +119,7 @@ def main():
                     add_keyword_to_category(new_category, details) ###
                         
                 st.subheader('Expense Summary')
-                categories_totals = st.session_state.debits_df.groupby("Category")["Amount"].sum().rest_index() #Advance Plotly usage
+                categories_totals = st.session_state.debits_df.groupby("Category")["Amount"].sum().reset_index() #Advance Plotly usage
                 category_totals = categories_totals.sort_values("Amount", ascending=False)
 
                 st.dataframe(

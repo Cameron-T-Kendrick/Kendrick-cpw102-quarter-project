@@ -12,7 +12,8 @@ Cameron Kendrick (GH: Cameron-T-Kendrick)
 ## Environment setup
 
 Bubble requires Python 3.10 or newer
-python --version
+downlad Bubble via this link
+Uses the streamlit UI for its enviorment
 
 
 ## Dependencies
@@ -28,11 +29,17 @@ pip install -r requirements.txt
 
 it should contain stuff like streamlit and a pytest
 
+For the initail install
+py -m streamlit run Bubble.py
+For the requirments
+py -m pip install streamlit pandas plotly numpy 
+
 ## Running the tests
 
 Give the command to run the unit tests.
 
-
+You will use 
+py -m streamlit run Bubble.py
 
 (Streamlit opens Bubble in your browser, usually at http://localhost:8501)
 
