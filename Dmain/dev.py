@@ -3,6 +3,10 @@ import logic
 
 st.set_page_config(page_title="Bubble", page_icon="🫧", layout="wide")
 
+if "categories" not in st.session_state:    # able to open app multiple times per browser or session
+    st.session_state.categories = {
+    "Uncategorized": []
+    }
 
 def main():
     st.title("Bubble")
