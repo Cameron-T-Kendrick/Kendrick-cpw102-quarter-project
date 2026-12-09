@@ -70,6 +70,16 @@ def load_pdf(file):
         raise ValueError("No transactions found in this PDF")
     return pd.DataFrame(rows, columns=["posting_date", "transaction_date", "type", "description", "category", "amount", "card"])
 
+
+# splitting the category and discreption to just get the category
+def split_pdf_catagory(middle):
+    for category in sorted(NF_categories, key=len, reverse=True):
+        if middle.endswith(category):
+            return middle[:-len(category)].strip(), category
+    return middle, "Other"
+
+
+
 #PDF method  
 #PDF formating function  
 def parse_transactions(text):
