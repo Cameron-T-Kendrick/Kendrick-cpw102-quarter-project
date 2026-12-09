@@ -28,8 +28,8 @@ def main():
 
     for file in uploaded_file:
         try:
-            df = logic.load_transaction(file, file.name)
-            #st.write(df)
+            df = logic.load_transaction(file) 
+            st.write(df)
             if df is None:
                 debits_df = [df["Debit/Credit"] == "Debit"].copy()
                 credits_df = [df["Debit/Credit"] == "Credit"].copy()
@@ -38,7 +38,7 @@ def main():
 
                 with tab1:
                     new_category = st.text_input(" ")
-                    add_button = st.button(" ")
+                    add_button = st.button("Add Category ")
 
                     if add_button and new_category:
                         if new_category not in st.session_state.categories:
@@ -52,7 +52,7 @@ def main():
                     st.write(credits_df)
 
         except ValueError as error:
-            st.error(f"{file.name}: {error}")
+            st.error(f"{error}")
 
 
 main()

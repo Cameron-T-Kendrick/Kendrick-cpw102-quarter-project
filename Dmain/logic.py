@@ -45,27 +45,30 @@ import os                       # lets python talk to PCs file system
 # )
 
 # Main filter for if its a PDF or CSV
-def load_transaction(file, filename):
-    extention = filename.lower().rsplit(".", 1)[-1]
-    if extention == "csv":
-        return load_csv(file)
-    # elif extention == "pdf":
-    #     return load_pdf(file)
-    raise ValueError(f"Unsubported file type: {extention}")
+# def load_transaction(file, filename):
+#     extention = filename.lower().rsplit(".", 1)[-1]
+#     if extention == "csv":
+#         return load_csv(file)
+#     # elif extention == "pdf":
+#     #     return load_pdf(file)
+#     raise ValueError(f"Unsubported file type: {extention}")
 
 
 #CSV file 
-def load_csv(file):
+def load_transaction(file):
     try:
         df = pd.read_csv(file)
+
+        df = df.loc[:, ~df.columns.str.startswith("Unnamed")] #fix's issue with a empty column 
+        df.columns = [col.strip() for col in df.columns]
+        df["Amount"] = df["Amount"].str.replace(",", "").astype(float)
+        df["Date"] = pd.to_datetime(df["Date"], format="%d %b %Y") # MM/DD/Y and a format using pandas
+        return df
+
     except Exception as e:
         raise ValueError(f"Error processing file: {e}")
     
-    df = df.loc[:, ~df.columns.str.startswith("Unnamed")] #fix's issue with a empty column 
-    df.columns = [col.strip() for col in df.columns]
-    df["Amount"] = df["Amount"].str.replace(",", "").astype(float)
-    df["Date"] = pd.to_datetime(df["Date"], format="%d %b %Y") # MM/DD/Y and a format using pandas
-    return df
+
 
 #PDF file 
 # def load_pdf(file):
