@@ -14,5 +14,6 @@ def main():
             st.write(df)
         except ValueError as error:
             st.error(f"{file.name}: {error}")
+            
 
 main()
