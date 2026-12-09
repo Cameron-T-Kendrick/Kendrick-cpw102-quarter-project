@@ -4,7 +4,7 @@ import plotly.express as px     # Draws charts
 import pdfplumber as pf         # reads pdf
 import json                     # reads and writes JSON files
 import os                       # lets python talk to PCs file system
-import streamlit as st          # UI for page
+
 
 NF_categories = [
     "Restaurants/Dining", "General Merchandise", "Groceries", "Healthcare/Medical",
@@ -38,11 +38,9 @@ def load_transaction(file, filename):
 #CSV file 
 def load_csv(file):
     try:
-        df = pd.read_csv(file)
-        st.write(df)
-        return df
+        return pd.read_csv(file)
     except Exception as e:
-        st.error(f"Error processing file: {str(e)}")
+        raise ValueError(f"Error processing file: {e}")
 
 
 #PDF file 
@@ -51,10 +49,10 @@ def load_pdf(file):
         with pf.open(file) as pdf:
             text = "\n".join(page.extract_text() or "" for page in pdf.pages)
     except Exception as e:
-        raise ValueError(f"Could not read CSV: {str(e)}")    
+        raise ValueError(f"Could not read PDF: {str(e)}")    
 
 
-    rows = parse_transactions(text)
+    rows = pdf_transactions(text)
     if not rows:
         raise ValueError("No transactions found in this PDF")
     return pd.DataFrame(rows, columns=["posting_date", "transaction_date", "type", "description", "category", "amount", "card"])
@@ -71,13 +69,20 @@ def split_pdf_catagory(middle):
 
 #PDF method  
 #PDF formating function  
-def parse_transactions(text):
+def pdf_transactions(text):
     text = re.sub(r"\s+", " ", text).replace(" /", "/") # \s+ means a gap of space
     rows = []
-    for match in NF_transactions.splitlines():
-        NF_categories, NF_transactions = split_pdf_catagory(match.group("middle"))
-        amount = float(match.group("amount".replace("$", "").replace(",", "")))
-        rows.append((match.groups("posting_date"), match.group("transaction_date"), match.group("type"), NF_transactions, NF_categories, amount, match.group("card")))
+    for match in NF_transactions.finditer(text):
+        description, category = split_pdf_catagory(match.group("middle"))
+        amount = float(match.group("amount").replace("$", "").replace(",", ""))
+        
+        rows.append((match.groups("posting_date"), 
+            match.group("transaction_date"), 
+            match.group("type"), NF_transactions, 
+            description, 
+            category,
+            amount, 
+            match.group("card")))
     return rows
 
 
