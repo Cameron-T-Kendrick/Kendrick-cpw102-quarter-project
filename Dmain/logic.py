@@ -72,11 +72,12 @@ def split_pdf_catagory(middle):
 #PDF method  
 #PDF formating function  
 def parse_transactions(text):
+    text = re.sub(r"\s+", " ", text).replace(" /", "/") # \s+ means a gap of space
     rows = []
-    for line in text.splitlines():
-        match = navyFederal.match(line.strip())  # match holds the result and if it doesn't match, then its empty
-        if match: 
-            rows.append(match.groups())
+    for match in NF_transactions.splitlines():
+        NF_categories, NF_transactions = split_pdf_catagory(match.group("middle"))
+        amount = float(match.group("amount".replace("$", "").replace(",", "")))
+        rows.append((match.groups("posting_date"), match.group("transaction_date"), match.group("type"), NF_transactions, NF_categories, amount, match.group("card")))
     return rows
 
 
@@ -86,3 +87,7 @@ def parse_transactions(text):
 # Then after that we have 
 # .replace() which swaps one exact piece of text.
 # Ex. Restaurants /Dining into Restaurants/Dining
+# .endswith() is asking if the end of the text has the category name 
+# .finditer scames through the entire text and finds spots that fit 
+# and hands them back apart from .match(), which will hold onto 
+# one line of text at a time.
