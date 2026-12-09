@@ -32,7 +32,7 @@ it should contain stuff like streamlit and a pytest
 For the initail install
 py -m streamlit run Bubble.py
 For the requirments
-py -m pip install streamlit pandas plotly numpy 
+py -m pip install streamlit pandas plotly numpy pdfplummer
 
 ## Running the tests
 
