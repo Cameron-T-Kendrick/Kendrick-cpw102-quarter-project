@@ -6,17 +6,6 @@ import json                     # reads and writes JSON files
 import os                       # lets python talk to PCs file system
 import streamlit as st          # UI for page
 
-
-# LINE = re.compile(              # patterns for the tables in a pdf
-#     r"^(\d{2}/\d{2}/\d{4})\s+"  # ^ is to start, then its date, then \s is space
-#     r"^(.+?)\s+"                # details
-#     r"^([\d,]+\.\d{2})\s+"      # amount
-#     r"^([A-Z]{3})\s+"           # currency
-#     r"^(Debit|Credit)\s+"       # debit/credit
-#     r"^(\w+)$"                  # status, then $ is to end the line
-# )
-
-
 NF_categories = [
     "Restaurants/Dining", "General Merchandise", "Groceries", "Healthcare/Medical",
     "Clothing/Shoes", "Entertainment", "Personal Care", "Insurance",
@@ -89,3 +78,11 @@ def parse_transactions(text):
         if match: 
             rows.append(match.groups())
     return rows
+
+
+
+# re.sub() means to subsitute what ever is inside the () and fix a pattern and not just the text like .replace
+# Ex. is "Restaurants\n/Dining\n-$70.25"   becomes   "Restaurants /Dining -$70.25"
+# Then after that we have 
+# .replace() which swaps one exact piece of text.
+# Ex. Restaurants /Dining into Restaurants/Dining
