@@ -59,7 +59,7 @@ def load_transaction(file):
     
 def add_keyword_to_category(category, keyword):
     keyword = keyword.strip()
-    if keyword and keyword not in st.session_state.categotries[category]:
+    if keyword and keyword not in st.session_state.categotries[category]: ####
         save_categories()
         return True
 
@@ -110,12 +110,35 @@ def main():
                 save_button = st.button("Apply Changes", type="primary")
                 if save_button:
                     for idx, row in edited_df.iterrows():
-                        if row["Category"] != st.session_state.debits_df.at[idx, "Category"]
-                        continue
-
-                        details = row["Details"]
                         new_category = row["Category"]
+                        if new_category != st.session_state.debits_df.at[idx, "Category"]:
+                            continue
 
+                    details = row["Details"]
+                    st.session_state.debits_df.at[idx, "Category"] = new_category
+                    add_keyword_to_category(new_category, details) ###
+                        
+            st.subheader('Expense Summary')
+            categories_totals = st.session_state.debits_df.groupby("Category")["Amount"].sum().rest_index() #Advance Plotly usage
+            category_totals = categories_totals.sort_values("Amount", ascending=False)
+
+            st.dataframe(
+                category_totals,
+                column_config={
+                    "Amount": st.column_config.NumberColumn("Amount", format="%.2f USD")
+                },
+                hide_index=True,
+                use_container_width=True
+            )
+
+            fig = px.pie(       #Plotly Express (a ton of charts)
+                category_totals,
+                values="Amount",
+                names="Category",
+                title="Expenses by Category"
+            )
+            st.plotly_chart(fig, use_container_width=True)
+            
             with tab2:
                 st.write(credits_df)
 
