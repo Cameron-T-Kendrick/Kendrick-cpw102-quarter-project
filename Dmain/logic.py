@@ -55,18 +55,18 @@ import os                       # lets python talk to PCs file system
 
 
 #CSV file 
-def load_transaction(file):
-    try:
-        df = pd.read_csv(file)
+# def load_transaction(file):
+#     try:
+#         df = pd.read_csv(file)
 
-        df = df.loc[:, ~df.columns.str.startswith("Unnamed")] #fix's issue with a empty column 
-        df.columns = [col.strip() for col in df.columns]
-        df["Amount"] = df["Amount"].str.replace(",", "").astype(float)
-        df["Date"] = pd.to_datetime(df["Date"], format="%d %b %Y") # MM/DD/Y and a format using pandas
-        return df
+#         df = df.loc[:, ~df.columns.str.startswith("Unnamed")] #fix's issue with a empty column 
+#         df.columns = [col.strip() for col in df.columns]
+#         df["Amount"] = df["Amount"].str.replace(",", "").astype(float)
+#         df["Date"] = pd.to_datetime(df["Date"], format="%d %b %Y") # MM/DD/Y and a format using pandas
+#         return df
 
-    except Exception as e:
-        raise ValueError(f"Error processing file: {e}")
+#     except Exception as e:
+#         raise ValueError(f"Error processing file: {e}")
     
 
 
