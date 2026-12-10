@@ -93,13 +93,13 @@ def pdf_transactions(text):
         description, category = split_pdf_catagory(match.group("middle"))
         amount = float(match.group("amount").replace("$", "").replace(",", ""))
         
-        rows.append((match.groups("posting_date"), 
-            match.group("transaction_date"), 
-            match.group("type"), 
-            description, 
-            category,
-            amount, 
-            match.group("card")))
+        rows.append({
+            "Date": match.group("transaction_date"),
+            "Details": description,
+            "Amount": abs(amount),                              # always positive, like the CSV
+            "Debit/Credit": "Debit" if amount < 0 else "Credit",
+            "Category": category,
+        })
     return rows
 
 
