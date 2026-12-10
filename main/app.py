@@ -7,7 +7,7 @@ import json                     # reads and writes JSON files
 import os                       # lets python talk to PCs file system
 import logic_pdf
 import categories
-
+import calculations
 
 st.set_page_config(page_title="Bubble", page_icon="🫧", layout="wide")
 
@@ -38,6 +38,33 @@ def load_transaction(file, fileName):
             st.error(f"{file.name if hasattr(file, 'name') else 'File'}: {error}")
             return None
         return categories.categorize_transaction(df)
+
+
+
+# BILLS
+def show_bills_calculator():
+    st.subheader("Bills calculator")
+    income = st.number_input("Monthly income ($)", min_value=0.0, step=50.0)
+    people = st.number_input("Split between how many people?", min_value=1, value=1, step=1)
+
+    starter = pd.DataFrame({"Bill": ["Rent", "Phone"], "Amount": [0.0, 0.0]})
+    bills = st.data_editor(starter, num_rows="dynamic",        # the + at the bottom adds a bill
+                           use_container_width=True, key="bills_editor")
+
+    total = calculations.bills_total(bills)
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Total bills", f"${total:,.2f}")
+    col2.metric("Your share", f"${calculations.split_bills(total, people):,.2f}")
+    col3.metric("Left over from income", f"${calculations.money_left(income, total):,.2f}")
+
+    # This is seperating the puie chart 
+    chart_data = calculations.bills_for_chart(bills)
+    if chart_data.empty:
+        st.info("Enter an amount for a bill to see the pie chart.")
+    else:
+        fig = px.pie(chart_data, values="Amount", names="Bill", title="Where your bills go")
+        st.plotly_chart(fig, use_container_width=True)
+
 
 
 def main():
@@ -120,7 +147,8 @@ def main():
                     total_payments = credits_df["Amount"].sum()
                     st.metric("Total Payments", f"{total_payments:.2f} USD")
                     st.write(credits_df)
-
+            st.divider() 
+            show_bills_calculator()
 
 
 main()

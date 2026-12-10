@@ -102,7 +102,7 @@ def pdf_transactions(text):
         })
     df = pd.DataFrame(rows, columns=APP_COLUMNS)
     df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%y")
-    return rows
+    return df
 
 
 

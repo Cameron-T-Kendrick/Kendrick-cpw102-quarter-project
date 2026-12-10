@@ -6,7 +6,7 @@ import pdfplumber as pf         # reads pdf
 import json                     # reads and writes JSON files
 import os                       # lets python talk to PCs file system
 import logic_pdf
-
+import calculations
 
 
 categories_file = "categories.json"
@@ -27,24 +27,14 @@ def save_categories():                              # save to file
 
 
 def categorize_transaction(df):
-    df["Category"] = "Uncategorized"
+    df = calculations.apply_keywords(df, st.session_state.categories)
 
-    for category, keywords in st.session_state.categories.items():
-       if category == "Uncategorized" or not keywords:
-           continue
-
-    lowered_keywords = [keyword.lower().strip() for keyword in keywords]
-        
-    for idx, rows in df.iterrows():
-            details = rows["Details"].lower().strip()
-            if details in lowered_keywords:
-                df.at[idx, "Category"] = category
+    for category in df["Category"].unique():
+        st.session_state.categories.setdefault(category, [])
 
     return df
 
-
-    
-    
+   
 def add_keyword_to_category(category, keyword):
     keyword = keyword.strip()
     if keyword and keyword not in st.session_state.categories[category]: ####
