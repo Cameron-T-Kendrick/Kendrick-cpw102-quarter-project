@@ -49,6 +49,16 @@ Next are the next steps:
 git branch
 ```
 
+
+```bash
+git branch -a
+```
+
+
+```bash
+git switch main
+``` 
+
 You can also download the repository as a ZIP file through GitHub.
 
 ## Dependencies
