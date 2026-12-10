@@ -33,7 +33,7 @@ py --version
 Clone the repository using:
 
 ```bash
-git clone https://github.com/Cameron-T-Kendrick/Bubble.git
+git clone https://github.com/Cameron-T-Kendrick/Kendrick-cpw102-quarter-project
 ```
 
 Then move into the project folder:
