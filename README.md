@@ -33,13 +33,20 @@ py --version
 Clone the repository using:
 
 ```bash
-git clone https://github.com/Cameron-T-Kendrick/Kendrick-cpw102-quarter-project
+git clone https://github.com/Cameron-T-Kendrick/Kendrick-cpw102-quarter-project.git
 ```
 
 Then move into the project folder:
 
 ```bash
-cd bubble
+cd Kendrick-cpw102-quarter-project
+```
+Extra steps:
+to check if your in the right place, type in dir to see.
+Next are the next steps:
+
+```bash
+git branch
 ```
 
 You can also download the repository as a ZIP file through GitHub.
