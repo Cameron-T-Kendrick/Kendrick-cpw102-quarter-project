@@ -11,6 +11,10 @@ import calculations
 import conftest
 
 
+def test_calculation():
+    assert 2 + 2 == 4
+
+
  # Running py -m test_logic -v
  # Testing the Bill calcukator 
 def test_bills_total_adds_up_the_amounts():

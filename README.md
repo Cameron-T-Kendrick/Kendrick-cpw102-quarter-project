@@ -76,6 +76,15 @@ The main libraries planned for the project are:
 
 To install the dependencies, run:
 
+- virtual machines
+```bash
+python -m venv .venv
+```
+
+```bash
+.venv\Scripts\activate
+```
+
 ```bash
 py -m pip install -r requirements.txt
 ```
