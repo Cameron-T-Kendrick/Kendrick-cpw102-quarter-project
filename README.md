@@ -85,19 +85,20 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
+install libraries and UI:
 ```bash
 py -m pip install -r requirements.txt
 ```
 
 ## Running the Program
 
-To start Bubble, use:
+To start bubble, use:
 
 ```bash
 py -m streamlit run bubble.py
 ```
 
-This will open Bubble in your browser, usually at:
+This will open bubble in your browser, usually at:
 
 http://localhost:8501
 
