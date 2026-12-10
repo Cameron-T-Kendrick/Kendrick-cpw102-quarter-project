@@ -1,9 +1,8 @@
-import re                       # regular expertion (finds the pateren in lines for pdf)
-import pandas as pd             # reads CSV 
-import plotly.express as px     # Draws charts
-import pdfplumber as pf         # reads pdf
-import json                     # reads and writes JSON files
-import os                       # lets python talk to PCs file system
+import json
+import os
+import re
+
+import pandas as pd
 
 
 NF_categories = [
