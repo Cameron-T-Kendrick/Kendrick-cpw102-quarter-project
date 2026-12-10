@@ -85,7 +85,9 @@ def split_pdf_catagory(middle):
 # PDF method  
 # PDF formating function  
 def pdf_transactions(text):
-    text = re.sub(r"\s+", " ", text).replace(" /", "/") # \s+ means a gap of space
+    # text = re.sub(r"\s+", " ", text).replace(" /", "/") # Testing for different ways to make it go to two lines
+    text = re.sub(r"\s+", " ", text) 
+    text = re.sub(r"\s*/\s*", "/", text)
     rows = []
     for match in NF_transactions.finditer(text):
         description, category = split_pdf_catagory(match.group("middle"))
