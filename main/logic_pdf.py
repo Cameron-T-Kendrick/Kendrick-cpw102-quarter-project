@@ -44,6 +44,7 @@ NF_transactions = re.compile(
     r"(?P<card>\d{4})(?!\d)"
 )
 
+APP_COLUMNS = ["Date", "Details", "Amount", "Debit/Credit", "Category"]
 
 # PDF file 
 def load_pdf(file):
@@ -54,25 +55,30 @@ def load_pdf(file):
         raise ValueError(f"Could not read PDF: {str(e)}")    
 
 
-    rows = pdf_transactions(text)
-    
-    if not rows:
+    df = pdf_transactions(text)
+    if df.empty:
         raise ValueError("No transactions found in this PDF")
-    return pd.DataFrame(rows, columns=["posting_date", 
-    "transaction_date", 
-    "type", 
-    "description", 
-    "category", 
-    "amount", 
-    "card"])
+    return df
+
+    # rows = pdf_transactions(text)
+    
+    # if not rows:
+    #     raise ValueError("No transactions found in this PDF")
+    # return pd.DataFrame(rows, columns=["posting_date", 
+    # "transaction_date", 
+    # "type", 
+    # "description", 
+    # "category", 
+    # "amount", 
+    # "card"])
 
 
 # splitting the category and discreption to just get the category
 def split_pdf_catagory(middle):
     for category in sorted(NF_categories, key=len, reverse=True):
-        if middle.endswith(category):
+        if middle.lower().endswith(category.lower()):
             return middle[:-len(category)].strip(), category
-    return middle, "Other"
+    return middle, "Uncategorized"
 
 
 
