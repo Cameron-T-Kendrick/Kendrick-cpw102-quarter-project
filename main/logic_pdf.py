@@ -100,6 +100,8 @@ def pdf_transactions(text):
             "Debit/Credit": "Debit" if amount < 0 else "Credit",
             "Category": category,
         })
+    df = pd.DataFrame(rows, columns=APP_COLUMNS)
+    df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%y")
     return rows
 
 
