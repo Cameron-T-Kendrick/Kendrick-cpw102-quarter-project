@@ -32,9 +32,12 @@ def load_transaction(file, fileName):
                 return None
         
     elif extention == "pdf":
-        df = logic_pdf.load_pdf(file)
+        try:
+            df = logic_pdf.load_pdf(file)
+        except ValueError as error:
+            st.error(f"{file.name if hasattr(file, 'name') else 'File'}: {error}")
+            return None
         return categories.categorize_transaction(df)
-
 
 
 def main():
