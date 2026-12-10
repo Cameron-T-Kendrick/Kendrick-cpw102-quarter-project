@@ -39,7 +39,7 @@ git clone https://github.com/Cameron-T-Kendrick/Kendrick-cpw102-quarter-project
 Then move into the project folder:
 
 ```bash
-cd Bubble
+cd bubble
 ```
 
 You can also download the repository as a ZIP file through GitHub.
@@ -68,7 +68,7 @@ py -m pip install -r requirements.txt
 To start Bubble, use:
 
 ```bash
-py -m streamlit run Bubble.py
+py -m streamlit run bubble.py
 ```
 
 This will open Bubble in your browser, usually at:
